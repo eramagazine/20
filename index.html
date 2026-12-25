@@ -73,7 +73,10 @@ svg{width:22px;vertical-align:middle}
 <input type="range" aria-label="Громкость" value="35"><output>35%</output>
 </footer>
 </main>
+<script src="voice.js"></script>
 <script>
+const speech=new Audio()
+let resumeSpeech=false
 const $=s=>document.querySelector(s)
 const pages=[
 'Обсессивно-компульсивное расстройство (ОКР) встречается у 2–3% людей. Оно проявляется навязчивыми мыслями и повторяющимися действиями, которые временно снижают тревогу, но не приносят облегчения.',
@@ -91,6 +94,7 @@ function sound(){
  }
 }
 function level(){
+ speech.volume=volume.value/100
  $('output').textContent=volume.value+'%'
  $('#waves').style.display=+volume.value?'':'none'
  $('#mute').ariaLabel=+volume.value?'Выключить звук':'Включить звук'
@@ -107,6 +111,7 @@ function finish(){
 }
 copy.onclick=finish
 function advance(){
+ speech.pause();speech.onended=null;clearInterval(timer)
  sound()
  if(++page===3){
  copy.hidden=next.hidden=$('#hint').hidden=true
@@ -116,12 +121,33 @@ function advance(){
  start.hidden=$('#label').hidden=next.hidden=true
  copy.hidden=false;copy.textContent='';copy.ariaLabel=pages[page]
  $('#statusLine').textContent='0'+(page+1)+' / 03'
- let n=0
+ const clip=typeof narration==='undefined'?null:narration[page]
+ let fallback=0
+ function silent(){
+  if(!fallback)fallback=performance.now()-copy.textContent.length*35
+ }
+ speech.onerror=silent
+ if(clip){
+  speech.src=clip.src
+  level()
+  speech.onended=finish
+  speech.play().catch(silent)
+ }else silent()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
  else timer=setInterval(()=>{
- copy.textContent=pages[page].slice(0,++n)
- if(n===pages[page].length)finish()
- },35)
+  if(info.open)return
+  let n
+  if(fallback)n=Math.floor((performance.now()-fallback)/35)
+  else{
+   const t=speech.currentTime
+   const i=clip.marks.findIndex(([end])=>end>t)
+   if(i<1)return finish()
+   const [a,x]=clip.marks[i-1],[b,y]=clip.marks[i]
+   n=x+Math.ceil((y-x)*(t-a)/(b-a))
+  }
+  copy.textContent=pages[page].slice(0,n)
+  if(n>=pages[page].length)finish()
+ },25)
 }
 start.onclick=next.onclick=advance
 function controls(){
@@ -159,12 +185,14 @@ const info=$('dialog')
 let resumeAfterInfo=false
 $('#home').onclick=()=>location.reload()
 $('#about').onclick=()=>{
+ resumeSpeech=!speech.paused
+ speech.pause()
  resumeAfterInfo=playing
  if(playing)toggle.click()
  info.showModal()
 }
 $('dialog button').onclick=()=>info.close()
-info.onclose=()=>{if(resumeAfterInfo)run()}
+info.onclose=()=>{if(resumeSpeech)speech.play().catch(()=>finish());if(resumeAfterInfo)run()}
 document.addEventListener('keydown',e=>{
  if(info.open)return
  if(e.key==='ArrowRight'&&e.target!==volume&&page<3)toggle.click()
