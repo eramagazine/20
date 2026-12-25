@@ -13,14 +13,14 @@ nav{display:flex;justify-content:space-between;align-items:center;width:100%;pad
 nav button{font-size:18px;letter-spacing:1px;color:#eee}
 #home{width:44px;text-align:left}
 #home svg{width:26px}
-main{width:min(92vw,1000px,132svh);margin:auto 0;padding:9px 9px 0;background:#101010;border:1px solid #444;box-shadow:0 12px 60px #ffffff08}
+main{width:min(92vw,1000px,max(310px,calc((100svh - 220px)*4/3)));margin:auto 0;padding:9px 9px 0;background:#101010;border:1px solid #444;box-shadow:0 12px 60px #ffffff08}
 body:after{content:"";height:clamp(22px,9vh,110px)}
 dialog{background:#090909;color:#eee;border:1px solid #777;width:min(90vw,540px);padding:24px 30px;font:18px/1.5 var(--type)}
 dialog::backdrop{background:#000d}
 dialog header{position:static;width:100%;justify-content:space-between;font-size:20px}
 dialog button{font-size:30px;width:44px}
 footer{padding-inline:10px!important}
-section{position:relative;background:black;border:1px solid #606060;aspect-ratio:16/9;display:grid;place-items:center;isolation:isolate;box-shadow:inset 0 0 70px #64646415;min-height:375px}
+section{position:relative;background:black;border:1px solid #606060;aspect-ratio:4/3;display:grid;place-items:center;isolation:isolate;box-shadow:inset 0 0 70px #64646415;overflow:hidden}
 section:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' opacity='.12' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
 i{position:absolute;width:25px;height:25px;border:solid #b7b7b7;border-width:2px 0 0 2px;top:-1px;left:-1px}
 i:nth-child(even){left:auto;right:-1px;scale:-1 1}
@@ -38,7 +38,7 @@ button:hover,button:focus-visible{color:#b0b0b0;filter:brightness(1.3)}
 #copy:after{content:'▋';color:#999999}
 #next{font-size:38px;color:#a6a6a6;margin-left:auto;min-width:50px}
 #hint{opacity:.68;letter-spacing:0;text-align:left;line-height:1.5}
-#number{font:clamp(115px,20vw,220px) var(--type);text-shadow:0 0 30px #9c9c9c44}
+
 footer{padding:10px 0;font-size:13px}
 #bar{flex:1;height:3px;background:#3b3b3b}
 #fill{height:100%;background:#939393;width:0}
@@ -46,7 +46,22 @@ input{width:17%;accent-color:#999999;cursor:pointer}
 output{width:4ch}
 svg{width:22px;vertical-align:middle}
 [hidden]{display:none!important}
-@media(max-width:650px){section{aspect-ratio:auto;height:clamp(385px,60svh,500px)}main{width:94vw;padding:5px 5px 0}footer{padding-inline:3px!important}footer{gap:7px;font-size:11px}header,aside{font-size:11px}#start{width:100%}#copy{width:88%;line-height:1.4}}
+@media(max-width:650px){main{width:94vw;padding:5px 5px 0}footer{padding-inline:3px!important}footer{gap:7px;font-size:11px}header,aside{font-size:11px}#start{width:100%}#copy{width:88%;line-height:1.4}}
+
+section{container-type:inline-size}
+#copy{font-size:clamp(13px,4.2cqw,22px);line-height:1.28;align-self:center;margin-bottom:12%}
+aside{bottom:2%;font-size:clamp(10px,3cqw,14px)}
+#toggle{width:34px;font-size:19px}
+#screen,canvas,#screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#screen{cursor:pointer;display:grid;place-items:center;overflow:hidden}
+#screen img{opacity:0}
+.demo{position:absolute;font-size:clamp(72px,23cqw,180px);opacity:0}
+#lead{font-size:clamp(18px,4cqw,32px);letter-spacing:.06em}
+canvas{pointer-events:none;opacity:.08}
+section:has(#screen:not([hidden])):after{background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px),radial-gradient(ellipse,#0000 55%,#0004)}
+@media(max-height:500px) and (orientation:landscape){
+nav{position:absolute;padding:0 2vw}main{width:min(70vw,calc((100svh - 74px)*4/3));margin:auto}
+nav button{font-size:13px}body:after{display:none}footer{padding-block:0}}
 </style>
 <nav aria-label="Навигация">
 <button id="home" aria-label="На главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 8v13h5v-7h4v7h5V8"/></svg></button>
@@ -54,21 +69,21 @@ svg{width:22px;vertical-align:middle}
 </nav>
 <dialog aria-labelledby="title">
 <header><span id="title">О проекте</span><button aria-label="Закрыть">×</button></header>
-<p>«20» — аудиовизуальный перформанс о навязчивом поиске числа 20 в повседневной жизни.</p>
-<p>Серия из двенадцати кадров исследует, как привычка замечать одно и то же число превращается в ритуал. Каждый кадр остаётся на экране двенадцать секунд.</p>
+
+
 </dialog>
 <main>
 <section>
 <i></i><i></i><i></i><i></i>
-<header><span id="statusLine"><em>●</em> СТЕРЕО</span></header>
+
 <button id="start" aria-label="Начать"><span>▶</span><small>PLAY</small></button>
 <button id="copy" hidden></button>
-<div id="number" hidden></div>
+<div id="screen" hidden><span id="lead">Начало перформанса</span><canvas width="480" height="360" aria-hidden="true"></canvas></div>
 <aside><span id="label">АУДИОВИЗУАЛЬНЫЙ ПЕРФОРМАНС</span><span id="hint" hidden>наденьте наушники или подключите стереосистему, берегите уши</span><button id="next" aria-label="Далее" hidden>⟶</button></aside>
 </section>
 <footer>
 <button id="toggle" aria-label="Воспроизвести">▶</button>
-<time>00:00</time><div id="bar"><div id="fill"></div></div>02:24
+<time>00:00</time><div id="bar"><div id="fill"></div></div>04:16
 <button id="mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <input type="range" aria-label="Громкость" value="35"><output>35%</output>
 </footer>
@@ -76,29 +91,50 @@ svg{width:22px;vertical-align:middle}
 <script src="voice.js?v=c244d61c"></script>
 <script>
 const speech=new Audio()
-let resumeSpeech=false
+
 const $=s=>document.querySelector(s)
 const pages=[
 'Обсессивно-компульсивное расстройство (ОКР) встречается у 2–3% людей. Оно проявляется навязчивыми мыслями и повторяющимися действиями, которые временно снижают тревогу, но не приносят облегчения.',
 'Человек понимает их иррациональность и не может просто остановиться. Задача серии фотографий — отразить зависимость от ритуала обнаружения цифры «20» в повседневной жизни.',
 'Окунуться в аудиовизуальный перформанс «20»?']
-const start=$('#start'),copy=$('#copy'),next=$('#next'),toggle=$('#toggle'),volume=$('input'),num=$('#number')
-let page=-1,timer,audio,gain,elapsed=0,origin,playing=false,previous=35
-function sound(){
- if(audio||!window.AudioContext)return
- audio=new AudioContext()
- gain=audio.createGain();gain.gain.value=0;gain.connect(audio.destination)
- for(const hz of [110,110.35,165]){
- const osc=audio.createOscillator()
- osc.frequency.value=hz;osc.connect(gain);osc.start()
+const start=$('#start'),copy=$('#copy'),next=$('#next'),toggle=$('#toggle'),volume=$('input')
+const screenBox=$('#screen'),lead=$('#lead'),grain=$('canvas')
+const ctx=grain.getContext('2d'),pixels=ctx.createImageData(480,360)
+const words=new Uint32Array(pixels.data.buffer)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const intro=16,hold=20,total=intro+12*hold
+// Set to false when the photos and the continuous 4:16 track are deployed.
+const demo=true
+function previewTrack(){
+ let position=0,base=null
+ const ctx=new AudioContext(),tone=ctx.createOscillator(),gain=ctx.createGain()
+ gain.gain.value=0;tone.frequency.value=110;tone.connect(gain);gain.connect(ctx.destination);tone.start()
+ return {
+  get currentTime(){return position+(base===null?0:ctx.currentTime-base)},
+  set currentTime(t){position=t},
+  set volume(v){gain.gain.setTargetAtTime(base===null?0:v*.045,ctx.currentTime,.04)},
+  pause(){position=this.currentTime;base=null;this.volume=0},
+  play(){base=ctx.currentTime;this.volume=volume.value/100;return ctx.resume()}
  }
 }
+let track=demo?null:new Audio('audio/performance.mp3')
+if(track)track.preload='auto'
+const photos=Array.from({length:12},(_,i)=>{
+ const img=demo?document.createElement('span'):new Image()
+ if(demo){img.className='demo';img.textContent=i+1}
+ else
+ img.src='images/'+(i+1)+'.jpg'
+ img.alt=''
+ screenBox.insertBefore(img,grain)
+ return img
+})
+let page=-1,timer,playing=false,previous=35,frame,lastNoise=-1
 function level(){
  speech.volume=volume.value/100
  $('output').textContent=volume.value+'%'
  $('#waves').style.display=+volume.value?'':'none'
  $('#mute').ariaLabel=+volume.value?'Выключить звук':'Включить звук'
- if(gain)gain.gain.setTargetAtTime(playing?volume.value*.00065:0,audio.currentTime,.08)
+ if(track)track.volume=volume.value/100
 }
 volume.oninput=level
 $('#mute').onclick=()=>{
@@ -112,15 +148,15 @@ function finish(){
 copy.onclick=finish
 function advance(){
  speech.pause();speech.onended=null;clearInterval(timer)
- sound()
+ controlsOff()
  if(++page===3){
  copy.hidden=next.hidden=$('#hint').hidden=true
- num.hidden=false
+ screenBox.hidden=false
  run();toggle.focus();return
  }
  start.hidden=$('#label').hidden=next.hidden=true
  copy.hidden=false;copy.textContent='';copy.ariaLabel=pages[page]
- $('#statusLine').textContent='0'+(page+1)+' / 03'
+
  const clip=typeof narration==='undefined'?null:narration[page]
  let fallback=0
  function silent(){
@@ -135,7 +171,7 @@ function advance(){
  }else silent()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
  else timer=setInterval(()=>{
-  if(info.open)return
+  if(info.open||speechPaused)return
   let n
   if(fallback)n=Math.floor((performance.now()-fallback)/35)
   else{
@@ -150,52 +186,90 @@ function advance(){
  },25)
 }
 start.onclick=next.onclick=advance
-function controls(){
- toggle.textContent=playing?'Ⅱ':'▶'
- toggle.ariaLabel=playing?'Пауза':'Воспроизвести'
- level()
+
+let speechPaused=false
+function buttonState(active){
+ toggle.textContent=active?'Ⅱ':'▶'
+ toggle.ariaLabel=active?'Пауза':'Воспроизвести'
+}
+function controlsOff(){speechPaused=false;buttonState(false)}
+speech.onplay=()=>buttonState(true)
+speech.onpause=()=>{if(page<3)buttonState(false)}
+function paint(t){
+ const slot=Math.floor((t-intro)/hold)
+ const phase=(t-intro)-slot*hold
+ const blend=Math.min(1,phase/2.5)
+ const fade=blend*blend*(3-2*blend)
+ lead.hidden=t>=intro
+ lead.style.opacity=Math.min(1,(intro-t)/2)
+ photos.forEach((img,i)=>{
+  const opacity=i===slot?(slot===0?1:fade):i===slot-1&&slot>0&&fade<1?1:0
+  img.style.opacity=opacity
+ })
+ const distance=Math.min(phase,hold-phase)
+ const surge=t<intro-2?0:Math.max(0,1-distance/2)**2
+ grain.style.opacity=reduced.matches ? .05:.07+.43*surge
+ if(lastNoise<0||(!reduced.matches&&t-lastNoise>.078)){
+  for(let i=0;i<words.length;i++)words[i]=0xff000000|(Math.random()*256|0)*65793
+  ctx.putImageData(pixels,0,0)
+  lastNoise=t
+ }
+ $('time').textContent=[Math.floor(t/60),Math.floor(t%60)].map(v=>String(v).padStart(2,'0')).join(':')
+ $('#fill').style.width=t/total*100+'%'
+}
+function pause(){
+ track.pause();playing=false;cancelAnimationFrame(frame);buttonState(false)
+}
+function end(){
+ pause();paint(total);screenBox.hidden=true;start.hidden=false
+ start.onclick=run;start.ariaLabel='Повторить';$('small').textContent='REPLAY'
+}
+function tick(){
+ if(!playing)return
+ if(track.currentTime>=total)return end()
+ paint(track.currentTime)
+ frame=requestAnimationFrame(tick)
 }
 function run(){
- audio?.resume()
- if(elapsed>=144){elapsed=0;start.hidden=true;num.hidden=false}
- playing=true;origin=performance.now()-elapsed*1000;controls();tick()
+ if(!track)track=previewTrack()
+ if(playing)return
+ if(track.ended||track.currentTime>=total||!start.hidden){track.currentTime=0;lastNoise=-1}
+ start.hidden=true;screenBox.hidden=false
+ playing=true;buttonState(true);level()
+ track.play().catch(err=>{
+  if(err.name==='AbortError')return
+  pause();lead.hidden=false;lead.style.opacity=1;lead.textContent='Не удалось загрузить аудио'
+ })
+ tick()
 }
-let frame
-function tick(){
- elapsed=Math.min(144,(performance.now()-origin)/1000)
- const index=Math.min(12,1+Math.floor(elapsed/12)),phase=elapsed%12
- num.textContent=index
- num.style.opacity=Math.min(1,phase/1.6,(12-phase)/3)
- $('#statusLine').textContent=String(index).padStart(2,'0')+' / 12'
- $('time').textContent=[Math.floor(elapsed/60),Math.floor(elapsed%60)].map(v=>String(v).padStart(2,'0')).join(':')
- $('#fill').style.width=elapsed/1.44+'%'
- if(elapsed<144)frame=requestAnimationFrame(tick)
- else{
- playing=false;controls();num.hidden=true;start.hidden=false
- start.onclick=run;start.ariaLabel='Повторить';$('small').textContent='REPLAY'
- }
-}
+if(track)track.onended=end
 toggle.onclick=()=>{
  if(page<0)return advance()
- if(page<3)return next.hidden?finish():advance()
- if(!playing)return run()
- cancelAnimationFrame(frame);playing=false;controls()
+ if(page<3){
+  if(!speech.paused){speechPaused=true;speech.pause()}
+  else if(speechPaused){speechPaused=false;speech.play().catch(finish)}
+  else next.hidden?finish():advance()
+  return
+ }
+ playing?pause():run()
 }
+screenBox.onclick=()=>toggle.click()
 const info=$('dialog')
 let resumeAfterInfo=false
 $('#home').onclick=()=>location.reload()
 $('#about').onclick=()=>{
- resumeSpeech=!speech.paused
- speech.pause()
- resumeAfterInfo=playing
- if(playing)toggle.click()
+ resumeAfterInfo=playing||!speech.paused
+ if(resumeAfterInfo)toggle.click()
  info.showModal()
 }
 $('dialog button').onclick=()=>info.close()
-info.onclose=()=>{if(resumeSpeech)speech.play().catch(()=>finish());if(resumeAfterInfo)run()}
+info.onclose=()=>{if(resumeAfterInfo)toggle.click()}
 document.addEventListener('keydown',e=>{
- if(info.open)return
- if(e.key==='ArrowRight'&&e.target!==volume&&page<3)toggle.click()
+ if(info.open||e.target===volume)return
+ if(e.key==='ArrowRight'&&page<3)next.hidden?page<0?advance():finish():advance()
+ if(e.code==='Space'&&page===3&&!e.repeat&&!e.target.closest('nav,#mute')){
+  e.preventDefault();toggle.click()
+ }
 })
 </script>
 </html>
