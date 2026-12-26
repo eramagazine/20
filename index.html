@@ -51,7 +51,8 @@ aside{bottom:2%;font-size:clamp(10px,3cqw,14px)}
 #screen,canvas,#screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #screen{cursor:pointer;display:grid;place-items:center;overflow:hidden}
 #screen img{opacity:0}
-#lead{font-size:clamp(18px,4cqw,32px);letter-spacing:.06em}
+#photoNo{position:absolute;top:2%;left:2%;z-index:2;color:#fff;font-size:clamp(9px,1.45cqw,11px);letter-spacing:.08em;text-shadow:0 0 2px #000,0 1px 3px #000}
+#lead{z-index:2;font-size:clamp(18px,4cqw,32px);letter-spacing:.06em}
 canvas{pointer-events:none;opacity:.08}
 section:has(#screen:not([hidden])):after{background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px),radial-gradient(ellipse,#0000 55%,#0004)}
 @media(max-height:500px) and (orientation:landscape){
@@ -131,7 +132,7 @@ li p{margin:0;max-width:70ch}
 
 <button id="start" aria-label="Начать"><span>▶</span><small>PLAY</small></button>
 <button id="copy" hidden></button>
-<div id="screen" hidden><span id="lead">Начало перформанса</span><canvas width="480" height="360" aria-hidden="true"></canvas></div>
+<div id="screen" hidden><span id="lead" hidden></span><span id="photoNo"></span><canvas width="480" height="360" aria-hidden="true"></canvas></div>
 <aside><span id="label">АУДИОВИЗУАЛЬНЫЙ ПЕРФОРМАНС</span><span id="hint" hidden>наденьте наушники или подключите стереосистему, берегите уши</span><button id="next" aria-label="Далее" hidden>⟶</button></aside>
 </section>
 <footer>
@@ -151,7 +152,7 @@ const pages=[
 'Человек понимает их иррациональность и не может просто остановиться. Задача серии фотографий — отразить зависимость от ритуала обнаружения цифры «20» в повседневной жизни.',
 'Окунуться в аудиовизуальный перформанс «20»?']
 const start=$('#start'),copy=$('#copy'),next=$('#next'),toggle=$('#toggle'),volume=$('input')
-const screenBox=$('#screen'),lead=$('#lead'),grain=$('canvas')
+const screenBox=$('#screen'),lead=$('#lead'),grain=$('canvas'),counter=$('#photoNo')
 const ctx=grain.getContext('2d'),pixels=ctx.createImageData(480,360)
 const words=new Uint32Array(pixels.data.buffer)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -237,7 +238,8 @@ speech.onpause=()=>{if(page<3)buttonState(false)}
 function paint(t){
  const slot=Math.floor((t-intro)/hold)
  const phase=(t-intro)-slot*hold
- lead.hidden=t>=intro
+ const number=slot>=0&&slot<photos.length?String(slot+1).padStart(2,'0'):''
+ if(counter.textContent!==number)counter.textContent=number
  photos.forEach((img,i)=>{img.style.opacity=i===slot?1:0})
  // Fully opaque static covers the cut, including frames immediately around it.
  const distance=Math.min(phase,hold-phase)
@@ -270,7 +272,7 @@ function run(){
  if(playing)return
  if(track.ended||track.currentTime>=total||!start.hidden){track.currentTime=0;lastNoise=-1}
  start.hidden=true;screenBox.hidden=false
- lead.textContent='Начало перформанса'
+ lead.hidden=true
  playing=true;buttonState(true);level()
  track.play().catch(err=>{
   if(err.name==='AbortError')return
