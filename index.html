@@ -55,18 +55,20 @@ aside{bottom:2%;font-size:clamp(10px,3cqw,14px)}
 canvas{pointer-events:none;opacity:.08}
 section:has(#screen:not([hidden])):after{background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px),radial-gradient(ellipse,#0000 55%,#0004)}
 @media(max-height:500px) and (orientation:landscape){
-nav{position:absolute;padding:0 2vw}main{width:min(70vw,calc((100svh - 74px)*4/3));margin:auto}
-nav button{font-size:13px}body:not(.reading) nav{position:static;padding:0 3vw}body:not(.reading) main{width:min(70vw,calc((100svh - 110px)*4/3))}body:after{display:none}footer{padding-block:0}}
+nav{padding:0 3vw}main{width:min(70vw,calc((100svh - 74px)*4/3));margin:auto}
+nav button{font-size:13px}body:not(.reading) main{width:min(70vw,calc((100svh - 110px)*4/3))}body:after{display:none}footer{padding-block:0}}
 
 nav{gap:clamp(12px,3vw,44px)}
 #home{margin-right:auto}
 nav a{font-size:clamp(14px,3.8vw,18px);color:#ccc;text-decoration:none;padding:12px 0;letter-spacing:.04em}
 nav a:hover,nav a[aria-current]{color:white;text-decoration:underline;text-underline-offset:6px}
-body.reading nav{position:sticky;top:0;background:#000;z-index:5;border-bottom:1px solid #333;padding-block:10px}
+html{scrollbar-gutter:stable both-edges}
+nav{position:sticky;top:0;background:#000;z-index:5}
+#label{transform:translateY(-clamp(10px,3cqw,22px))}
 article{width:min(92vw,1140px);padding-top:4vh}
 article h1{font-size:clamp(34px,5vw,68px);font-weight:400;margin:0 0 .6em;color:white}
 ol{list-style:none;padding:0;margin:0}
-li{display:grid;grid-template-columns:3ch 19% 1fr;gap:3vw;padding:clamp(20px,3vw,40px) 0;border-top:1px solid #383838;font-size:clamp(18px,1.65vw,24px);line-height:1.46}
+li{display:grid;grid-template-columns:3ch 19% 1fr;gap:3vw;padding:clamp(20px,3vw,40px) 0;font-size:clamp(18px,1.65vw,24px);line-height:1.46}
 li strong{color:white}
 li img{width:100%;height:auto}
 li p{margin:0;max-width:70ch}
@@ -210,17 +212,14 @@ speech.onpause=()=>{if(page<3)buttonState(false)}
 function paint(t){
  const slot=Math.floor((t-intro)/hold)
  const phase=(t-intro)-slot*hold
- const blend=Math.min(1,phase/2.5)
- const fade=blend*blend*(3-2*blend)
  lead.hidden=t>=intro
- lead.style.opacity=Math.min(1,(intro-t)/2)
- photos.forEach((img,i)=>{
-  const opacity=i===slot?(slot===0?Math.min(1,phase*2):fade):i===slot-1&&slot>0&&fade<1?1:0
-  img.style.opacity=opacity
- })
+ photos.forEach((img,i)=>{img.style.opacity=i===slot?1:0})
+ // Fully opaque static covers the cut, including frames immediately around it.
  const distance=Math.min(phase,hold-phase)
- const surge=t<intro-2?0:Math.max(0,1-distance/2)**2
- grain.style.opacity=reduced.matches ? .05:.07+.43*surge
+ const ramp=Math.max(0,Math.min(1,(1.6-distance)/1.44))
+ const strength=ramp*ramp*(3-2*ramp)
+ const base=reduced.matches ? .05 : .07
+ grain.style.opacity=base+(1-base)*strength
  if(lastNoise<0||(!reduced.matches&&t-lastNoise>.078)){
   for(let i=0;i<words.length;i++)words[i]=0xff000000|(Math.random()*256|0)*65793
   ctx.putImageData(pixels,0,0)
