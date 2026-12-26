@@ -64,7 +64,7 @@ nav a{font-size:clamp(14px,3.8vw,18px);color:#ccc;text-decoration:none;padding:1
 nav a:hover,nav a[aria-current]{color:white;text-decoration:underline;text-underline-offset:6px}
 html{scrollbar-gutter:stable both-edges}
 nav{position:sticky;top:0;background:#000;z-index:5}
-#label{transform:translateY(-clamp(10px,3cqw,22px))}
+aside:has(#label:not([hidden])){bottom:15%}
 article{width:min(92vw,1140px);padding-top:4vh}
 article h1{font-size:clamp(34px,5vw,68px);font-weight:400;margin:0 0 .6em;color:white}
 ol{list-style:none;padding:0;margin:0}
