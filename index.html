@@ -137,7 +137,7 @@ li p{margin:0;max-width:70ch}
 </section>
 <footer>
 <button id="toggle" aria-label="Воспроизвести">▶</button>
-<time>00:00</time><div id="bar"><div id="fill"></div></div>04:16
+<time>00:00</time><div id="bar"><div id="fill"></div></div>04:04
 <button id="mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <input type="range" aria-label="Громкость" value="35"><output>35%</output>
 </footer>
@@ -156,8 +156,8 @@ const screenBox=$('#screen'),lead=$('#lead'),grain=$('canvas'),counter=$('#photo
 const ctx=grain.getContext('2d'),pixels=ctx.createImageData(480,360)
 const words=new Uint32Array(pixels.data.buffer)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const intro=16,hold=20,total=intro+12*hold
-const track=new Audio('audio/20.mp3')
+const intro=4,hold=20,total=intro+12*hold
+const track=new Audio('audio/20-short.mp3')
 track.preload='auto'
 const photos=Array.from({length:12},(_,i)=>{
  const img=new Image()
