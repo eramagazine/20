@@ -51,7 +51,7 @@ aside{bottom:2%;font-size:clamp(10px,3cqw,14px)}
 #screen,canvas,#screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #screen{cursor:pointer;display:grid;place-items:center;overflow:hidden}
 #screen img{opacity:0}
-#photoNo{position:absolute;top:2%;left:2%;z-index:2;color:#fff;font-size:clamp(9px,1.45cqw,11px);letter-spacing:.08em;text-shadow:0 0 2px #000,0 1px 3px #000}
+#photoNo{position:absolute;top:2%;left:2%;z-index:2;color:#aaa;font-size:clamp(9px,1.45cqw,11px);letter-spacing:.08em;text-shadow:0 0 2px #000,0 1px 3px #000}
 #lead{z-index:2;font-size:clamp(18px,4cqw,32px);letter-spacing:.06em}
 canvas{pointer-events:none;opacity:.08}
 section:has(#screen:not([hidden])):after{background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px),radial-gradient(ellipse,#0000 55%,#0004)}
@@ -262,7 +262,7 @@ speech.onpause=()=>{if(page<3)buttonState(false)}
 function paint(t){
  const slot=Math.floor((t-intro)/hold)
  const phase=(t-intro)-slot*hold
- const number=slot>=0&&slot<photos.length?String(slot+1).padStart(2,'0'):''
+ const number=slot>=0&&slot<photos.length?String(slot+1):''
  if(counter.textContent!==number)counter.textContent=number
  photos.forEach((img,i)=>{img.style.opacity=i===slot?1:0})
  // Fully opaque static covers the cut, including frames immediately around it.
